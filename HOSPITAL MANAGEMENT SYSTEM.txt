@@ -1,0 +1,62 @@
+BEDS = [
+    {"bed_no": 1, "status": "available"},
+    {"bed_no": 2, "status": "available"},
+    {"bed_no": 3, "status": "available"},
+    {"bed_no": 4, "status": "available"},
+    {"bed_no": 5, "status": "available"}
+]
+
+while True:
+    print("\n hospital system ")
+    print("1. Show bed")
+    print("2. Assign beds for the patient")
+
+    print("3.calculate bill")
+    print(". Exit")
+
+    try:
+        choice = int(input("enter your choice: "))
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+        continue
+
+    if choice == 1:
+        print("\n--- Current Bed Status ---")
+        for bed in BEDS:
+
+            print(f"Bed No: {bed['bed_no']} | Status: {bed['status']}")
+
+    elif choice == 2:
+        try:
+            bed_no = int(input("Enter Bed Number (1-5): "))
+        except ValueError:
+            print("Invalid input. Bed number must be a number.")
+            continue
+
+
+        found_bed = None
+        for bed in BEDS:
+            if bed["bed_no"] == bed_no:
+                found_bed = bed
+                break
+
+
+        if found_bed is not None:
+
+            if found_bed["status"] != "available":
+                print(f"Sorry, Bed {bed_no} is already taken by {found_bed['status']}!")
+            else:
+                name = input("Enter Patient Name: ")
+                found_bed["status"] = name
+
+
+                print(f"\n[UPDATED] Bed {found_bed['bed_no']} is now occupied by: {found_bed['status']}")
+        else:
+            print("Invalid bed number! Please choose 1, 2, 3, 4, or 5.")
+
+    elif choice == 3:
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid choice, please select 1, 2, or 3.")
